@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhavya</title>
+<meta name="description" content="Bhavya, B.Tech CSE at IGDTUW. Projects and experience.">
+<style>
+  :root { --fg:#111; --muted:#555; --bg:#fff; --link:#0645ad; --rule:#ddd; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg:#e8e8e8; --muted:#a0a0a0; --bg:#121212; --link:#8ab4f8; --rule:#333; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 20px 60px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; letter-spacing: .02em; }
+  h2 { font-size: 1rem; margin: 0 0 6px; }
+  p, ul { margin: 0 0 8px; }
+  ul { padding-left: 1.2em; }
+  li { margin-bottom: 4px; }
+  a { color: var(--link); text-underline-offset: 2px; word-break: break-word; }
+  .muted { color: var(--muted); }
+  .head { margin-bottom: 28px; }
+  section { border-top: 1px solid var(--rule); padding: 20px 0; }
+  .meta { color: var(--muted); font-size: .9rem; margin-bottom: 8px; }
+  .links { font-size: .95rem; }
+  footer { border-top: 1px solid var(--rule); padding-top: 16px; font-size: .85rem; color: var(--muted); }
+  @media (max-width: 480px) {
+    body { font-size: 14.5px; }
+    main { padding: 28px 16px 48px; }
+    h1 { font-size: 1.35rem; }
+  }
+
+  /* loader */
+  #loader {
+    position: fixed; inset: 0; z-index: 10; background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    transition: opacity .4s ease, visibility .4s ease;
+  }
+  #loader.done { opacity: 0; visibility: hidden; }
+  #loader .text::after { content: "_"; animation: blink 1s steps(1) infinite; }
+  #loader .bar { width: 160px; height: 2px; background: var(--rule); margin-top: 12px; overflow: hidden; }
+  #loader .bar::before {
+    content: ""; display: block; width: 40%; height: 100%; background: var(--fg);
+    animation: slide 1s ease-in-out infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+  @media (prefers-reduced-motion: reduce) {
+    #loader .text::after, #loader .bar::before { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div id="loader" role="status" aria-label="Loading">
+  <div><div class="text">loading bhavya</div><div class="bar"></div></div>
+</div>
+
+<main>
+  <header class="head">
+    <h1>Bhavya</h1>
+    <p>Indira Gandhi Delhi Technical University for Women (IGDTUW)</p>
+    <p class="muted">B.Tech, Computer Science and Engineering · 2023 – 2027</p>
+    <p class="links">
+      <a href="https://github.com/bhavya191003">GitHub</a> ·
+      <a href="https://www.linkedin.com/in/bhavya-917881284/">LinkedIn</a> ·
+      <a href="https://leetcode.com/u/_Bhavyag_/">LeetCode</a>
+    </p>
+  </header>
+
+  <section>
+    <h2>Local LLM EdTech RAG Platform</h2>
+    <p class="meta">Personal project · Dec 2026 · Python, FastAPI, Ollama</p>
+    <ul>
+      <li>Offline study assistant that answers Class 6 NCERT questions from the textbooks and cites the exact page.</li>
+      <li>16 chapter PDFs indexed into 675 sentence-aware chunks as 768-dim embeddings; cosine top-4 retrieval with a 0.35 similarity threshold grounds answers and declines out-of-scope questions.</li>
+      <li>Qwen3.5-4B (4-bit) on Ollama, nomic embeddings, NumPy index, FastAPI NDJSON streaming to a live chat UI.</li>
+      <li>43 pytest API tests with a mocked LLM and a 37-question benchmark.</li>
+    </ul>
+    <p class="links"><a href="https://github.com/bhavya191003/ncert-rag">github.com/bhavya191003/ncert-rag</a></p>
+  </section>
+
+  <section>
+    <h2>PSU Darpan — Software Development Intern</h2>
+    <p class="meta">June 2026 – July 2026 · Next.js, Fastify, PostgreSQL, Redis</p>
+    <ul>
+      <li>Core team member: built PSU Darpan, India's public-sector news platform, from first build to launch.</li>
+      <li>5-stage AI news pipeline (RSS from 40+ sources → dedup → extraction → Groq LLM rewrite → editorial review) as BullMQ jobs on Redis.</li>
+      <li>Editor/Admin portal with role-based access, autosave drafts, scheduled publishing, push notifications and audit logs.</li>
+      <li>API responses 91% smaller, database queries under 50 ms, pages served in 118 ms.</li>
+      <li>Built Shorts: a swipeable reels-style news feed with infinite scroll.</li>
+    </ul>
+    <p class="links"><a href="https://www.psudarpan.in/">psudarpan.in</a></p>
+  </section>
+
+  <section>
+    <h2>Morgan Stanley Code to Give Hackathon</h2>
+    <p class="meta">March 2025 · Top 40 out of 40,000+ · React.js, FastAPI, Flask, MongoDB</p>
+    <ul>
+      <li>Volunteer and event management system for Samarthanam Trust, a non-profit that tracked volunteers and events by hand.</li>
+      <li>Owned authentication: OAuth2 Google Login and JWT sessions securing all client APIs.</li>
+      <li>Owned RBAC: role-based access control for all 3 user roles on every FastAPI and Flask endpoint.</li>
+      <li>MongoDB Atlas change streams for live updates, Redis caching and rate limiting.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Object Count Prediction using Neural Networks</h2>
+    <p class="meta">Personal project · Jan – Feb 2025 · Python, NumPy</p>
+    <ul>
+      <li>Feedforward neural network built from scratch to predict object counts (1–5) in CLEVR images.</li>
+      <li>Implemented mini-batch SGD and backpropagation; tested adaptive learning rates, ReLU/Sigmoid and depth.</li>
+      <li>88% test accuracy after training on 10,000 CLEVR samples.</li>
+    </ul>
+    <p class="links"><a href="https://github.com/bhavya191003/object-count-prediction">github.com/bhavya191003/object-count-prediction</a></p>
+  </section>
+
+  <section>
+    <h2>Language Skills</h2>
+    <p>Python · TypeScript · C++ · C · SQL</p>
+  </section>
+
+  <footer>© 2026 Bhavya</footer>
+</main>
+
+<script>
+  window.addEventListener("load", function () {
+    setTimeout(function () { document.getElementById("loader").classList.add("done"); }, 600);
+  });
+</script>
+</body>
+</html>
